@@ -1,0 +1,52 @@
+{
+  "images": [
+    {
+      "id": "alpine-lake",
+      "title": "Still Waters",
+      "category": "Nature",
+      "alt": "Mountain peaks reflected in a calm alpine lake",
+      "src": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=85",
+      "thumbnail": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+      "id": "coastal-cliffs",
+      "title": "Coastal Quiet",
+      "category": "Nature",
+      "alt": "Soft coastal landscape with cliffs and sea",
+      "src": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1600&q=85",
+      "thumbnail": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+      "id": "flower-study",
+      "title": "A Flower Study",
+      "category": "Botanical",
+      "alt": "Delicate flowers in soft natural light",
+      "src": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=85",
+      "thumbnail": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+      "id": "greenhouse",
+      "title": "The Greenhouse",
+      "category": "Botanical",
+      "alt": "Lush green leaves in a greenhouse",
+      "src": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=85",
+      "thumbnail": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+      "id": "quiet-interior",
+      "title": "Quiet Corners",
+      "category": "Interiors",
+      "alt": "Warm minimal interior with natural textures",
+      "src": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1600&q=85",
+      "thumbnail": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+      "id": "old-town",
+      "title": "The Old Town",
+      "category": "Places",
+      "alt": "Charming European street with historic architecture",
+      "src": "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1600&q=85",
+      "thumbnail": "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=700&q=80"
+    }
+  ]
+}

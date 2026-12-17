@@ -1,24 +1,29 @@
-# Stillroom — Puzzle Game V1 Foundation
+# Stillroom — Image Jigsaw V1
 
-This is the first UI foundation for the personal, ad-free mobile puzzle web app.
+This update adds the first playable mode: Image Jigsaw.
 
-## Included in this stage
-- Responsive home screen for mobile and desktop
-- Three game-mode entry cards
-- Soft visual styling and custom CSS illustrations
-- Sound on/off preference control (UI preference only; no audio assets are connected yet)
-- Local browser storage for the mute preference
+## Upload to GitHub
+Replace the existing `index.html`, `css/styles.css`, and `js/app.js` with the files in this package. Add the `assets` folder. Keep the folder structure exactly as shown.
 
-## Not implemented yet
-- Actual gameplay for the three modes
-- Level content and difficulty randomization
-- Hint and reset mechanics
-- Progress saving for completed levels
-- Background music, sound effects, and voice announcements
-- Installable PWA/offline caching
+## Add more puzzle images
+Edit `assets/images/puzzles/catalog.json` and add an object inside the `images` array:
 
-## Run locally
-Open `index.html` in a modern browser.
+```json
+{
+  "id": "unique-image-id",
+  "title": "Display title",
+  "category": "Nature",
+  "alt": "Short accessible description",
+  "src": "https://your-image-url/image-full.jpg",
+  "thumbnail": "https://your-image-url/image-thumb.jpg"
+}
+```
 
-## GitHub
-Create a new empty GitHub repository, then upload the contents of this folder (not the outer folder itself). GitHub Pages can later host this static web app for free.
+Use a unique `id`. The `src` and `thumbnail` can point to image files committed in this repository, for example `assets/images/puzzles/my-image.jpg` and `assets/images/puzzles/my-image-thumb.jpg`. If you use local paths, keep them relative to the site root and include the leading path exactly as shown.
+
+## Notes
+- Image Gallery starts with six sample remote image URLs from Unsplash.
+- A network connection is needed to load these remote sample images.
+- Progress is saved in the current browser's local storage, not synced between devices.
+- This is a first implementation and still needs real-device gameplay testing.
+- Hidden Objects and Arrow Escape remain placeholders for later build steps.

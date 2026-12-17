@@ -14,93 +14,84 @@
 <body>
   <main class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Stillroom home">
-        <span class="brand-mark">s</span>
-        <span>stillroom</span>
+      <a class="brand" href="#" id="homeLink" aria-label="Stillroom home">
+        <span class="brand-mark">s</span><span>stillroom</span>
       </a>
-      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">
-        <span class="sound-icon" id="soundIcon">♫</span>
-        <span id="soundLabel">Sound on</span>
-      </button>
+      <div class="topbar-actions">
+        <span class="level-pill" id="homeLevel">LEVEL 01</span>
+        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">
+          <span class="sound-icon" id="soundIcon">♫</span><span id="soundLabel">Sound on</span>
+        </button>
+      </div>
     </header>
 
-    <section class="welcome">
+    <section class="welcome" id="homeView">
       <p class="eyebrow">A LITTLE SPACE TO RESET</p>
       <h1>Give your mind<br><em>a softer moment.</em></h1>
       <p class="intro">No rush. No scores to chase. Just choose a puzzle and take your time.</p>
-    </section>
 
-    <section class="game-section" aria-labelledby="choose-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">YOUR PUZZLE CORNER</p>
-          <h2 id="choose-title">What feels right today?</h2>
+      <section class="game-section" aria-labelledby="choose-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR PUZZLE CORNER</p><h2 id="choose-title">What feels right today?</h2></div>
+          <span class="tiny-sparkle" aria-hidden="true">✳</span>
         </div>
-        <span class="tiny-sparkle" aria-hidden="true">✳</span>
-      </div>
+        <div class="game-grid">
+          <button class="game-card jigsaw-card" data-game="jigsaw" type="button">
+            <span class="card-art art-jigsaw" aria-hidden="true"><span class="piece piece-a"></span><span class="piece piece-b"></span><span class="piece piece-c"></span><span class="piece piece-d"></span></span>
+            <span class="card-copy"><span class="card-kicker">01 · PICTURE PUZZLE</span><span class="card-title">Image Jigsaw</span><span class="card-description">Put beautiful pictures back together.</span><span class="card-action">Explore puzzles <b>↗</b></span></span>
+          </button>
+          <button class="game-card hidden-card" data-game="hidden" type="button">
+            <span class="card-art art-hidden" aria-hidden="true"><span class="hidden-orb orb-one"></span><span class="hidden-orb orb-two"></span><span class="hidden-orb orb-three"></span><span class="hidden-frame"></span></span>
+            <span class="card-copy"><span class="card-kicker">02 · LOOK CLOSER</span><span class="card-title">Hidden Objects</span><span class="card-description">Find little details tucked into the scene.</span><span class="card-action">Explore scenes <b>↗</b></span></span>
+          </button>
+          <button class="game-card arrow-card" data-game="arrows" type="button">
+            <span class="card-art art-arrows" aria-hidden="true"><span class="arrow-line arrow-one">➜</span><span class="arrow-line arrow-two">➜</span><span class="arrow-line arrow-three">➜</span><span class="arrow-line arrow-four">➜</span><span class="arrow-grid"></span></span>
+            <span class="card-copy"><span class="card-kicker">03 · CLEAR THE BOARD</span><span class="card-title">Arrow Escape</span><span class="card-description">Find the right order and free each arrow.</span><span class="card-action">Explore levels <b>↗</b></span></span>
+          </button>
+        </div>
+      </section>
+      <section class="continue-panel">
+        <div class="continue-icon" aria-hidden="true">✧</div>
+        <div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h3>Your quiet break will be here.</h3><p>Progress is saved on this device as you play.</p></div>
+        <span class="save-status"><i></i> Saved locally</span>
+      </section>
+    </section>
 
-      <div class="game-grid">
-        <button class="game-card jigsaw-card" data-game="jigsaw" type="button">
-          <span class="card-art art-jigsaw" aria-hidden="true">
-            <span class="piece piece-a"></span><span class="piece piece-b"></span>
-            <span class="piece piece-c"></span><span class="piece piece-d"></span>
-          </span>
-          <span class="card-copy">
-            <span class="card-kicker">01 · PICTURE PUZZLE</span>
-            <span class="card-title">Image Jigsaw</span>
-            <span class="card-description">Put beautiful pictures back together.</span>
-            <span class="card-action">Explore puzzles <b>↗</b></span>
-          </span>
-        </button>
+    <section class="subview hidden" id="galleryView">
+      <button class="back-link" id="galleryBack">← Back to Stillroom</button>
+      <div class="subview-heading"><div><p class="eyebrow">THE PUZZLE GALLERY</p><h1 class="subview-title">Choose a scene.</h1><p class="intro">A small collection for a slower moment.</p></div><span class="collection-count" id="collectionCount">06 IMAGES</span></div>
+      <div class="filter-row" id="categoryFilters" aria-label="Filter image collection"></div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
 
-        <button class="game-card hidden-card" data-game="hidden" type="button">
-          <span class="card-art art-hidden" aria-hidden="true">
-            <span class="hidden-orb orb-one"></span><span class="hidden-orb orb-two"></span>
-            <span class="hidden-orb orb-three"></span><span class="hidden-frame"></span>
-          </span>
-          <span class="card-copy">
-            <span class="card-kicker">02 · LOOK CLOSER</span>
-            <span class="card-title">Hidden Objects</span>
-            <span class="card-description">Find little details tucked into the scene.</span>
-            <span class="card-action">Explore scenes <b>↗</b></span>
-          </span>
-        </button>
-
-        <button class="game-card arrow-card" data-game="arrows" type="button">
-          <span class="card-art art-arrows" aria-hidden="true">
-            <span class="arrow-line arrow-one">➜</span>
-            <span class="arrow-line arrow-two">➜</span>
-            <span class="arrow-line arrow-three">➜</span>
-            <span class="arrow-line arrow-four">➜</span>
-            <span class="arrow-grid"></span>
-          </span>
-          <span class="card-copy">
-            <span class="card-kicker">03 · CLEAR THE BOARD</span>
-            <span class="card-title">Arrow Escape</span>
-            <span class="card-description">Find the right order and free each arrow.</span>
-            <span class="card-action">Explore levels <b>↗</b></span>
-          </span>
-        </button>
+    <section class="subview hidden" id="gameView">
+      <button class="back-link" id="gameBack">← Back to gallery</button>
+      <div class="game-heading"><div><p class="eyebrow">IMAGE JIGSAW · <span id="gameLevel">LEVEL 01</span></p><h1 class="subview-title" id="gameTitle">A quiet landscape.</h1></div><span class="progress-label" id="progressLabel">0 / 9 PLACED</span></div>
+      <div class="game-layout">
+        <aside class="puzzle-side">
+          <div class="preview-card"><img id="referenceImage" alt="Completed puzzle reference"><span>THE COMPLETE PICTURE</span></div>
+          <div class="puzzle-controls">
+            <label for="pieceSelect">PIECE COUNT</label>
+            <select id="pieceSelect"><option value="9">9 pieces · Easy</option><option value="16">16 pieces · Easy</option><option value="25" selected>25 pieces · Medium</option><option value="49">49 pieces · Hard</option></select>
+            <div class="control-buttons"><button class="secondary-button" id="hintButton" type="button">Hint</button><button class="secondary-button" id="resetButton" type="button">Reset</button></div>
+            <p class="hint-note" id="hintNote">Hint shows the original arrangement briefly.</p>
+          </div>
+        </aside>
+        <div class="board-wrap">
+          <div class="board-topline"><span>ARRANGE THE PIECES</span><span id="boardStatus">Take your time</span></div>
+          <div class="puzzle-board" id="puzzleBoard" aria-label="Puzzle board"></div>
+          <p class="board-help">Drag a piece onto another piece to swap their places.</p>
+        </div>
       </div>
     </section>
 
-    <section class="continue-panel">
-      <div class="continue-icon" aria-hidden="true">✧</div>
-      <div>
-        <p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p>
-        <h3>Your quiet break will be here.</h3>
-        <p>Progress will be saved on this device as you play.</p>
-      </div>
-      <span class="save-status"><i></i> Saved locally</span>
-    </section>
-
-    <footer class="footer">
-      <span>Made for slower moments.</span>
-      <span>Personal · Ad-free · Yours</span>
-    </footer>
+    <footer class="footer"><span>Made for slower moments.</span><span>Personal · Ad-free · Yours</span></footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="win-overlay hidden" id="winOverlay">
+    <div class="win-card"><span class="win-sparkle">✧</span><p class="eyebrow">A MOMENT WELL SPENT</p><h2>Beautifully done.</h2><p>You put the picture back together.</p><button class="primary-button" id="nextPuzzleButton">Choose another picture</button><button class="text-button" id="homeAfterWin">Back to Stillroom</button></div>
+  </div>
   <script src="js/app.js"></script>
 </body>
 </html>
