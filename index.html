@@ -85,12 +85,34 @@
       </div>
     </section>
 
+    <section class="subview hidden" id="hiddenView">
+      <button class="back-link" id="hiddenBack">← Back to Stillroom</button>
+      <div class="hidden-heading"><div><p class="eyebrow">LOOK CLOSER · <span id="hiddenLevel">SCENE 01</span></p><h1 class="subview-title">Hidden Objects</h1><p class="intro">A few little things are waiting to be found.</p></div><div class="hidden-progress"><strong id="hiddenFoundCount">0 / 6 FOUND</strong><div class="hidden-progress-track"><i id="hiddenProgressFill"></i></div></div></div>
+      <div class="hidden-game-layout">
+        <div class="hidden-scene-frame"><div class="hidden-scene" id="hiddenScene" aria-label="Illustrated room scene"></div><div class="scene-caption" id="sceneCaption">THE QUIET STUDIO</div></div>
+        <aside class="hidden-side-panel"><div class="hidden-list-heading"><div><p class="eyebrow">YOUR LITTLE LIST</p><h2>Find these objects</h2></div><span id="hiddenDifficulty" class="difficulty-pill">EASY</span></div><div class="hidden-object-list" id="hiddenObjectList"></div><div class="hidden-actions"><button class="secondary-button" id="hiddenHint" type="button">Hint</button><button class="secondary-button" id="hiddenRestart" type="button">Restart scene</button></div><p class="hint-note" id="hiddenHintNote">A hint gently outlines one object.</p></aside>
+      </div>
+    </section>
+
+    <section class="subview hidden" id="arrowView">
+      <button class="back-link" id="arrowBack">← Back to Stillroom</button>
+      <div class="arrow-heading"><div><p class="eyebrow">CLEAR THE BOARD · <span id="arrowLevel">LEVEL 001</span></p><h1 class="subview-title">Arrow Escape</h1></div><div class="arrow-progress"><strong id="arrowRemaining">08 ARROWS LEFT</strong><div class="arrow-progress-track"><i id="arrowProgressFill"></i></div></div></div>
+      <div class="arrow-status-row"><div class="arrow-mistakes"><span>ERRORS</span><div id="mistakeDots"><i></i><i></i><i></i></div></div><button class="arrow-icon-button" id="arrowRestart" aria-label="Restart level" title="Restart">↻</button></div>
+      <div class="arrow-board-wrap"><div class="arrow-board" id="arrowBoard"></div></div>
+      <div class="arrow-controls"><button class="arrow-control active" id="arrowGridToggle" type="button"><span>⌗</span><small>Grid</small></button><button class="arrow-control" id="arrowPaletteToggle" type="button"><span>◉</span><small>Colors</small></button><button class="arrow-control hint-control" id="arrowHint" type="button"><span>♧</span><small>Hint</small></button></div>
+      <p class="arrow-help">Tap an arrow to send it out. Choose a clear path to avoid errors.</p>
+    </section>
     <footer class="footer"><span>Made for slower moments.</span><span>Personal · Ad-free · Yours</span></footer>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="win-overlay hidden" id="winOverlay">
-    <div class="win-card"><span class="win-sparkle">✧</span><p class="eyebrow">A MOMENT WELL SPENT</p><h2>Beautifully done.</h2><p>You put the picture back together.</p><button class="primary-button" id="nextPuzzleButton">Choose another picture</button><button class="text-button" id="homeAfterWin">Back to Stillroom</button></div>
+    <div class="win-card"><img class="win-image" id="winImage" alt="The completed puzzle image"><span class="win-sparkle">✧</span><p class="eyebrow">A MOMENT WELL SPENT</p><h2>Beautifully done.</h2><p>You put the picture back together.</p><button class="primary-button" id="nextPuzzleButton">Choose another picture</button><button class="text-button" id="homeAfterWin">Back to Stillroom</button></div>
   </div>
+  <div class="hidden-overlay hidden" id="hiddenWin"><div class="hidden-dialog"><span class="win-sparkle">✧</span><p class="eyebrow">A MOMENT WELL SPENT</p><h2>Every little detail, found.</h2><p>You took the time to notice.</p><button class="primary-button" id="hiddenNext" type="button">Next scene</button><button class="text-button" id="hiddenHome" type="button">Back to Stillroom</button></div></div>
+  <div class="arrow-overlay hidden" id="arrowGameOver"><div class="arrow-dialog"><span class="win-sparkle">✧</span><p class="eyebrow">A MOMENT TO RESET</p><h2>Game over.</h2><p>Three blocked paths. Take a breath and try again.</p><button class="primary-button" id="arrowRetry">Restart</button><button class="text-button" id="arrowGiveUp">Give up</button></div></div>
+  <div class="arrow-overlay hidden" id="arrowWin"><div class="arrow-dialog"><span class="win-sparkle">✧</span><p class="eyebrow">PATHS CLEARED</p><h2>Beautifully done.</h2><p>You found a way through every arrow.</p><button class="primary-button" id="arrowNext">Next level</button><button class="text-button" id="arrowHome">Back to Stillroom</button></div></div>
   <script src="js/app.js"></script>
+  <script src="js/arrow.js"></script>
+  <script src="js/hidden.js"></script>
 </body>
 </html>

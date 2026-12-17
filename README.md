@@ -1,46 +1,38 @@
-# Stillroom — Complete V1 replacement bundle
+# Stillroom — Combined V1 build
 
-This package replaces the current website files and includes the Image Jigsaw implementation.
+This replacement bundle combines the existing Image Jigsaw with first playable builds of Arrow Escape and Hidden Objects. It also adds the completed puzzle image to the Jigsaw victory popup.
 
-## Upload
-1. Extract this ZIP on your computer.
-2. In the `stillroom` GitHub repository, open **Add file → Upload files**.
-3. Upload the contents of this folder, preserving the folder structure.
-4. Replace existing files when GitHub reports matching names.
-5. Commit directly to `main`.
+## Upload to GitHub Pages
+1. Extract this ZIP.
+2. Open the `stillroom` GitHub repository.
+3. Choose **Add file → Upload files**.
+4. Upload the contents of this folder, preserving the folder structure.
+5. Replace matching files and commit to `main`.
 
-Expected structure:
-- `index.html`
-- `css/styles.css`
-- `js/app.js`
-- `assets/images/puzzles/catalog.json`
-- `README.md`
+## Included
+- `index.html` — home screen and all three game views.
+- `css/styles.css` — shared visual styling and responsive layouts.
+- `js/app.js` — Image Jigsaw and app navigation.
+- `js/arrow.js` — Arrow Escape gameplay.
+- `js/hidden.js` — Hidden Objects scenes and interactions.
+- `assets/images/puzzles/catalog.json` — Jigsaw image catalog.
 
-## Typography and colors
-- Font: Inter, with Arial/Helvetica fallback.
-- No DM Sans or Playfair Display references remain.
+## Jigsaw victory popup
+The popup now displays the exact image used in the completed puzzle above the existing copy: “A MOMENT WELL SPENT”, “Beautifully done.”, and “You put the picture back together.”
+
+## Visual system
+- Inter with Arial/Helvetica fallback.
 - Primary text: deep navy `#101C2C`.
 - Secondary text: dark slate `#344255`.
-- Sage is reserved for decorative accents and selected UI surfaces, not body text.
+- Sage is used for accents and selected UI surfaces.
 
-## Add images
-Edit `assets/images/puzzles/catalog.json` and add an object inside `images`:
-```json
-{
-  "id": "unique-image-id",
-  "title": "Display title",
-  "category": "Nature",
-  "alt": "Short accessible description",
-  "src": "assets/images/puzzles/my-image.jpg",
-  "thumbnail": "assets/images/puzzles/my-image-thumb.jpg"
-}
-```
-Upload the image files into the same folder. Use unique IDs and valid paths.
+## Notes and limitations
+- Six starter Jigsaw images use remote Unsplash URLs; internet access is required to load them.
+- Jigsaw progress is saved in this browser's local storage and does not sync between devices.
+- Arrow Escape currently contains three authored board layouts that repeat as levels advance; this is an initial playable implementation, not an endless generated level system.
+- Hidden Objects currently contains three illustrated scenes. Object targets and scene interactions need visual playtesting for discoverability and hit-area accuracy.
+- The sound toggle stores a mute preference. Arrow Escape voice feedback uses browser speech synthesis where supported; background music and dedicated sound effects are not included.
+- This package has had static and syntax checks, but it has not been tested end-to-end on the live GitHub Pages site or across mobile browsers.
 
-## Current scope/status
-- Image Jigsaw gallery and gameplay are included.
-- Six starter images use remote Unsplash URLs, so an internet connection is needed for those images.
-- Progress is saved in this browser's local storage and does not sync between devices.
-- Hidden Objects and Arrow Escape remain placeholders for later build steps.
-- Sound toggle is a preference UI only; background music and sound effects are not implemented yet.
-- This bundle is generated, not yet verified on the live GitHub Pages deployment. Test on desktop and mobile after upload.
+## Testing status
+**READY FOR TESTING — NOT VERIFIED.** Please test all three modes on desktop and mobile after uploading.

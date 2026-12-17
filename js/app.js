@@ -30,7 +30,7 @@ function showToast(message) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
 }
 function showView(view) {
-  ["homeView","galleryView","gameView"].forEach(id => $(id).classList.toggle("hidden", id !== view));
+  ["homeView","galleryView","gameView","arrowView","hiddenView"].forEach(id => $(id).classList.toggle("hidden", id !== view));
   window.scrollTo({top:0,behavior:"smooth"});
 }
 $("homeLink").addEventListener("click", e => { e.preventDefault(); showView("homeView"); });
@@ -41,7 +41,8 @@ $("nextPuzzleButton").addEventListener("click", () => { $("winOverlay").classLis
 
 document.querySelectorAll('[data-game]').forEach(card => card.addEventListener("click", () => {
   if (card.dataset.game === "jigsaw") openGallery();
-  else showToast(`${card.dataset.game === "hidden" ? "Hidden Objects" : "Arrow Escape"} is coming in a later build step.`);
+  else if (card.dataset.game === "arrows") openArrowGame();
+  else if (card.dataset.game === "hidden") openHiddenGame();
 }));
 
 async function openGallery() {
@@ -148,6 +149,8 @@ function swapTiles(a,b) {
   renderBoard();
 }
 function completePuzzle() {
+  $("winImage").src = currentImage.src;
+  $("winImage").alt = currentImage.alt || currentImage.title || "Completed puzzle";
   localStorage.removeItem(`stillroom-jigsaw-${currentImage.id}`);
   currentLevel += 1;
   localStorage.setItem("stillroom-jigsaw-level", String(currentLevel));
