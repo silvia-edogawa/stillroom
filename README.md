@@ -1,29 +1,46 @@
-# Stillroom — Image Jigsaw V1
+# Stillroom — Complete V1 replacement bundle
 
-This update adds the first playable mode: Image Jigsaw.
+This package replaces the current website files and includes the Image Jigsaw implementation.
 
-## Upload to GitHub
-Replace the existing `index.html`, `css/styles.css`, and `js/app.js` with the files in this package. Add the `assets` folder. Keep the folder structure exactly as shown.
+## Upload
+1. Extract this ZIP on your computer.
+2. In the `stillroom` GitHub repository, open **Add file → Upload files**.
+3. Upload the contents of this folder, preserving the folder structure.
+4. Replace existing files when GitHub reports matching names.
+5. Commit directly to `main`.
 
-## Add more puzzle images
-Edit `assets/images/puzzles/catalog.json` and add an object inside the `images` array:
+Expected structure:
+- `index.html`
+- `css/styles.css`
+- `js/app.js`
+- `assets/images/puzzles/catalog.json`
+- `README.md`
 
+## Typography and colors
+- Font: Inter, with Arial/Helvetica fallback.
+- No DM Sans or Playfair Display references remain.
+- Primary text: deep navy `#101C2C`.
+- Secondary text: dark slate `#344255`.
+- Sage is reserved for decorative accents and selected UI surfaces, not body text.
+
+## Add images
+Edit `assets/images/puzzles/catalog.json` and add an object inside `images`:
 ```json
 {
   "id": "unique-image-id",
   "title": "Display title",
   "category": "Nature",
   "alt": "Short accessible description",
-  "src": "https://your-image-url/image-full.jpg",
-  "thumbnail": "https://your-image-url/image-thumb.jpg"
+  "src": "assets/images/puzzles/my-image.jpg",
+  "thumbnail": "assets/images/puzzles/my-image-thumb.jpg"
 }
 ```
+Upload the image files into the same folder. Use unique IDs and valid paths.
 
-Use a unique `id`. The `src` and `thumbnail` can point to image files committed in this repository, for example `assets/images/puzzles/my-image.jpg` and `assets/images/puzzles/my-image-thumb.jpg`. If you use local paths, keep them relative to the site root and include the leading path exactly as shown.
-
-## Notes
-- Image Gallery starts with six sample remote image URLs from Unsplash.
-- A network connection is needed to load these remote sample images.
-- Progress is saved in the current browser's local storage, not synced between devices.
-- This is a first implementation and still needs real-device gameplay testing.
+## Current scope/status
+- Image Jigsaw gallery and gameplay are included.
+- Six starter images use remote Unsplash URLs, so an internet connection is needed for those images.
+- Progress is saved in this browser's local storage and does not sync between devices.
 - Hidden Objects and Arrow Escape remain placeholders for later build steps.
+- Sound toggle is a preference UI only; background music and sound effects are not implemented yet.
+- This bundle is generated, not yet verified on the live GitHub Pages deployment. Test on desktop and mobile after upload.
