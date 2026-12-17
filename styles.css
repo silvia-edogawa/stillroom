@@ -40,3 +40,77 @@ body{color:#17212f}
   .gallery-item-copy strong{font-size:16px}
   .hint-note,.board-help{font-size:11px}
 }
+
+/* Stillroom typography direction — clean sans-serif, stronger weight */
+:root {
+  --ink: #101c2c;
+  --muted: #344255;
+}
+body,
+button,
+select,
+input,
+textarea {
+  font-family: Inter, Arial, Helvetica, sans-serif !important;
+}
+h1, h2, h3,
+.brand,
+.card-title,
+.gallery-item-copy strong,
+.continue-panel h3,
+.win-card h2 {
+  font-family: Inter, Arial, Helvetica, sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.035em;
+}
+h1 { font-weight: 750 !important; }
+h1 em { font-style: normal !important; font-weight: 750 !important; color: #101c2c !important; }
+.eyebrow,
+.card-kicker,
+.collection-count,
+.progress-label,
+.puzzle-controls label,
+.board-topline,
+.gallery-item-copy span,
+.preview-card span {
+  font-weight: 700 !important;
+  color: #344255 !important;
+}
+.intro,
+.card-description,
+.continue-panel p:last-child,
+.hint-note,
+.board-help,
+.win-card>p:not(.eyebrow) {
+  color: #344255 !important;
+  font-weight: 500 !important;
+}
+.card-title,
+.gallery-item-copy strong,
+.continue-panel h3 {
+  color: #101c2c !important;
+  font-weight: 700 !important;
+}
+.card-action,
+.back-link,
+.sound-toggle,
+.filter-chip,
+.puzzle-controls select,
+.secondary-button,
+.primary-button,
+.text-button {
+  font-family: Inter, Arial, Helvetica, sans-serif !important;
+  font-weight: 650 !important;
+}
+@media (max-width: 760px) {
+  .welcome h1 { font-size: clamp(48px, 11vw, 62px) !important; line-height: 1.08; }
+  .intro { font-size: 19px !important; line-height: 1.7; }
+  .section-heading h2 { font-size: 30px !important; font-weight: 700 !important; }
+  .card-title { font-size: 27px !important; }
+  .card-description { font-size: 17px !important; line-height: 1.55; }
+  .card-action { font-size: 16px !important; }
+  .subview-title { font-size: clamp(46px, 10vw, 56px) !important; }
+  .gallery-item-copy strong { font-size: 21px !important; }
+  .filter-chip, .back-link, .sound-toggle { font-size: 16px !important; }
+  .puzzle-controls select, .secondary-button { font-size: 16px !important; }
+}
